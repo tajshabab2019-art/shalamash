@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shalmash Company</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<header>
+<h3 id="titleBrand">Shalmash</h3>
+
+<div class="lang">
+<button onclick="setLang('en')">EN</button>
+<button onclick="setLang('ar')">AR</button>
+<button onclick="setLang('ku')">KU</button>
+</div>
+
+<nav>
+<button onclick="toggleTheme()">🌙</button>
+<button onclick="openAdmin()">Admin</button>
+</nav>
+</header>
+
+<section id="home">
+<h2 id="homeTitle"></h2>
+<p id="homeDesc"></p>
+
+<div class="controls">
+<input id="search" placeholder="Search..." oninput="render()" />
+<select id="filter" onchange="render()">
+<option value="All">All</option>
+<option value="Baff">Baff</option>
+<option value="Shabab">Shabab</option>
+</select>
+</div>
+
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="admin" style="display:none">
+
+<div id="loginBox">
+<h3 id="loginTitle"></h3>
+<input id="pass" type="password" placeholder="Password" />
+<button onclick="login()">Login</button>
+</div>
+
+<div id="panel" style="display:none">
+<h3 id="addTitle"></h3>
+<input id="pname" placeholder="Name" />
+
+<select id="pbrand">
+<option value="Baff">Baff</option>
+<option value="Shabab">Shabab</option>
+</select>
+
+<input type="file" id="pimg" />
+<button onclick="addProduct()">Add</button>
+</div>
+
+</section>
+
+<div class="modal" id="modal">
+<div class="modal-box">
+<img id="mimg" />
+<h3 id="mname"></h3>
+<p id="mbrand"></p>
+<button onclick="closeModal()">Close</button>
+</div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
